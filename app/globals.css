@@ -1,26 +1,670 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+    --background: #171717;
+    --foreground: #fafaaf;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+    --font-sans: var(--font-geist-sans);
+    --font-mono: var(--font-geist-mono);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+}
+
+/* typography */
+
+.t-title {
+    @apply font-black text-lg truncate leading-tight;
+}
+
+.t-title-lg {
+    @apply text-2xl font-black tracking-wider;
+}
+
+.t-money {
+    @apply font-mono text-xl font-bold text-green-400;
+}
+
+.t-label {
+    @apply text-xs font-bold uppercase tracking-wide;
+}
+
+.t-label-sm {
+    @apply text-[10px] font-bold uppercase tracking-wide;
+}
+
+.t-body {
+    @apply text-sm text-stone-200;
+}
+
+.t-body-sm {
+    @apply text-xs text-stone-300;
+}
+
+.t-muted {
+    @apply text-stone-400;
+}
+
+.t-muted-sm {
+    @apply text-[10px] text-stone-400;
+}
+
+.t-note {
+    @apply text-xs text-stone-400 italic;
+}
+
+.t-caption {
+    @apply text-[8px] text-stone-600;
+}
+
+/* colors - status text */
+
+.c-success {
+    @apply text-green-400;
+}
+
+.c-error {
+    @apply text-red-400;
+}
+
+.c-warning {
+    @apply text-yellow-400;
+}
+
+.c-info {
+    @apply text-blue-400;
+}
+
+.c-neutral {
+    @apply text-stone-400;
+}
+
+.c-accent {
+    @apply text-purple-400;
+}
+
+.c-highlight {
+    @apply text-orange-400;
+}
+
+/* colors - status backgrounds */
+
+.bg-success {
+    @apply bg-green-500/20;
+}
+
+.bg-error {
+    @apply bg-red-500/20;
+}
+
+.bg-warning {
+    @apply bg-yellow-500/20;
+}
+
+.bg-info {
+    @apply bg-blue-500/20;
+}
+
+.bg-neutral {
+    @apply bg-stone-500/20;
+}
+
+.bg-accent {
+    @apply bg-purple-500/20;
+}
+
+.bg-highlight {
+    @apply bg-orange-500/20;
+}
+
+/* colors - card styles (bg + border) */
+
+.card-success {
+    @apply bg-green-900/30 border-l-2 border-green-500;
+}
+
+.card-error {
+    @apply bg-red-900/30 border-l-2 border-red-500;
+}
+
+.card-warning {
+    @apply bg-yellow-900/30 border-l-2 border-yellow-500;
+}
+
+.card-info {
+    @apply bg-blue-900/30 border-l-2 border-blue-500;
+}
+
+.card-accent {
+    @apply bg-purple-900/40 border-l-2 border-purple-400;
+}
+
+/* colors - badge styles */
+
+.badge-success {
+    @apply bg-green-800 text-green-300;
+}
+
+.badge-error {
+    @apply bg-red-800 text-red-300;
+}
+
+.badge-warning {
+    @apply bg-yellow-800 text-yellow-300;
+}
+
+.badge-info {
+    @apply bg-blue-800 text-blue-300;
+}
+
+.badge-accent {
+    @apply bg-purple-800 text-purple-300;
+}
+
+.badge-highlight {
+    @apply bg-orange-500/30 text-orange-300;
+}
+
+/* section cards - left border accent */
+
+.section-warning {
+    @apply p-2 bg-stone-900/60 border-l-3 border-yellow-500;
+}
+
+.section-info {
+    @apply p-2 bg-stone-900/60 border-l-3 border-cyan-500;
+}
+
+/* panels - full border */
+
+.panel-error {
+    @apply bg-red-900/30 border border-red-500 p-3;
+}
+
+.panel-neutral {
+    @apply bg-stone-900 p-4 border border-stone-700;
+}
+
+.panel-inner {
+    @apply bg-stone-900/50 p-2;
+}
+
+/* item cards - minimal */
+
+.item-neutral {
+    @apply p-2 bg-stone-700/50;
+}
+
+/* inputs */
+
+.input-default {
+    @apply px-3 py-2 bg-stone-800 border border-stone-600 text-white;
+}
+
+/* toolbar / status bar */
+
+.toolbar {
+    @apply bg-stone-800 p-3 flex flex-wrap gap-4 items-center shrink-0;
+}
+
+/* board cells */
+
+.cell-board {
+    @apply border border-stone-700 p-1 text-xs flex flex-col h-full min-h-[80px] relative bg-stone-900;
+}
+
+.cell-board-mortgaged {
+    @apply bg-stone-800 opacity-60;
+}
+
+/* action banner */
+
+.action-banner {
+    @apply mb-2 px-3 py-2 text-center;
+}
+
+/* ========================================
+   PLAYER CARD
+   ======================================== */
+
+.player-card {
+    @apply p-3 flex flex-col bg-stone-900/80;
+    border-top: 3px solid var(--player-color);
+}
+
+.player-card--active {
+    @apply bg-stone-900;
+    box-shadow:
+        0 0 0 1px var(--player-color),
+        0 4px 20px -4px var(--player-color);
+}
+
+.player-card--bankrupt {
+    @apply opacity-30;
+}
+
+/* Player Header - Card Style */
+.player-header {
+    @apply flex items-center gap-2 mb-2 pb-2;
+    border-bottom: 2px solid var(--player-color);
+}
+
+.player-header__identity {
+    @apply flex items-center gap-2 flex-1 min-w-0;
+}
+
+.player-header__token {
+    @apply text-2xl;
+    color: var(--player-color);
+    text-shadow: 0 0 10px var(--player-color);
+}
+
+.player-header__name {
+    @apply text-sm font-bold text-white truncate uppercase tracking-wide;
+}
+
+.player-header__score {
+    @apply font-mono text-lg font-black text-yellow-400 tabular-nums px-2 py-0.5 rounded;
+    background: linear-gradient(135deg, #422006 0%, #713f12 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+/* Player Stats - Compact Inline */
+.player-stats {
+    @apply flex gap-3 mb-2 text-xs;
+}
+
+.player-stats__item {
+    @apply flex items-center gap-1;
+}
+
+.player-stats__item--empty {
+    @apply opacity-20;
+}
+
+.player-stats__icon {
+    @apply w-3 h-3 text-stone-500;
+}
+
+.player-stats__value {
+    @apply text-xs font-bold text-stone-300 tabular-nums;
+}
+
+/* Color Tracker - Energy Type Style */
+.color-tracker {
+    @apply flex flex-wrap gap-1 p-2 rounded mb-2;
+    background: linear-gradient(
+        180deg,
+        rgba(0, 0, 0, 0.2) 0%,
+        rgba(0, 0, 0, 0.4) 100%
+    );
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.color-tracker__group {
+    @apply flex gap-0.5 p-0.5 rounded-sm;
+}
+
+.color-tracker__group--monopoly {
+    background: linear-gradient(
+        135deg,
+        rgba(255, 215, 0, 0.2) 0%,
+        rgba(255, 215, 0, 0.1) 100%
+    );
+    box-shadow: 0 0 8px rgba(255, 215, 0, 0.3);
+}
+
+.color-tracker__slot {
+    @apply w-2 h-2 rounded-full opacity-30;
+    border: 1px solid currentColor;
+}
+
+.color-tracker__slot--owned {
+    @apply opacity-100;
+    border: none;
+    box-shadow: 0 0 4px currentColor;
+}
+
+/* Badge List - Card Status Style */
+.badge-list {
+    @apply flex flex-wrap gap-1 mb-2;
+}
+
+.badge-list__item {
+    @apply text-[9px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full;
+    background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.15) 0%,
+        rgba(255, 255, 255, 0.05) 100%
+    );
+    color: rgba(255, 255, 255, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Action Display - Card Move Style */
+.action-display {
+    @apply text-xs font-black uppercase tracking-widest text-center py-1 px-3 mb-2 rounded;
+    background: linear-gradient(
+        135deg,
+        var(--player-color) 0%,
+        color-mix(in srgb, var(--player-color) 60%, black) 100%
+    );
+    color: white;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* Strategy Notes - Card Flavor Text */
+.strategy-notes {
+    @apply mt-2 p-2 rounded;
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.strategy-notes__content {
+    @apply text-sm text-stone-200;
+}
+
+/* Alliance List */
+.alliance-list {
+    @apply flex flex-col gap-1 mt-2;
+}
+
+.alliance-item {
+    @apply text-[9px] px-1.5 py-1 rounded;
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.alliance-item__header {
+    @apply flex items-center gap-1;
+}
+
+.alliance-item__color {
+    @apply w-2 h-2 rounded-sm flex-shrink-0;
+}
+
+.alliance-item__name {
+    @apply font-semibold text-white;
+}
+
+.alliance-item__status {
+    @apply text-[8px] font-bold uppercase tracking-wider ml-auto;
+}
+
+.alliance-item__note {
+    @apply text-[8px] text-stone-400 mt-0.5 pl-3 italic;
+}
+
+/* ========================================
+   PLAYER QUADRANT - Pokemon Card Style
+   ======================================== */
+
+.player-quadrant {
+    @apply flex flex-col overflow-y-auto p-2;
+    background: #0a0a0a;
+}
+
+.player-quadrant--active {
+    background: #111;
+}
+
+.player-quadrant--bankrupt {
+    @apply relative;
+    filter: stonescale(1) brightness(0.4);
+}
+
+.player-quadrant--bankrupt::before {
+    content: "☠";
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4rem;
+    color: rgba(255, 0, 0, 0.3);
+    z-index: 10;
+    pointer-events: none;
+    opacity: 0.4;
+}
+
+/* Token death styling */
+.token-death {
+    filter: stonescale(1);
+    opacity: 0.5;
+}
+
+/* Death whisper - final words from eliminated player */
+.death-whisper {
+    @apply mt-2 p-2 text-center relative z-20;
+    background: rgba(139, 0, 0, 0.3);
+    border: 1px solid rgba(255, 0, 0, 0.3);
+}
+
+.death-whisper__label {
+    @apply text-[9px] font-bold uppercase tracking-widest text-red-500 mb-1;
+}
+
+.death-whisper__text {
+    @apply text-[10px] text-red-300 italic leading-tight;
+}
+
+.player-quadrant__section {
+    @apply mt-2 pt-2;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.player-quadrant__trades-section {
+    @apply flex gap-2 overflow-x-auto pb-1;
+}
+
+.player-quadrant__trades-section > * {
+    @apply shrink-0;
+}
+
+/* overlay banner */
+
+.overlay-banner {
+    @apply absolute left-0 right-0 bg-red-900/80 text-red-300 text-[8px] font-bold text-center;
+}
+
+/* indicator dots */
+
+.dot-sm {
+    @apply w-2 h-2;
+}
+
+/* dice */
+
+.dice {
+    @apply w-8 h-8 bg-white text-lg font-black text-stone-900 flex items-center justify-center shadow-md;
+}
+
+/* badge base */
+
+.badge-pill {
+    @apply text-xs px-2 py-0.5 font-semibold;
+}
+
+/* Trade Item */
+
+.trade-item {
+    @apply py-1 px-1.5 mb-0.5 text-[9px];
+    background: rgba(255, 255, 255, 0.02);
+    border-radius: 2px;
+}
+
+.trade-item__header {
+    @apply flex items-center gap-1 mb-0.5;
+}
+
+.trade-item__status {
+    @apply text-[10px] font-bold;
+}
+
+.trade-item__status--accepted {
+    @apply text-green-400;
+}
+
+.trade-item__status--rejected {
+    @apply text-red-400;
+}
+
+.trade-item__status--pending {
+    @apply text-stone-500;
+}
+
+.trade-item__player {
+    @apply text-[9px] truncate;
+}
+
+.trade-item__columns {
+    @apply grid grid-cols-2 gap-1;
+}
+
+.trade-item__column {
+    @apply flex flex-col;
+}
+
+.trade-item__column--give {
+    @apply pr-1;
+    border-right: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.trade-item__column-label {
+    @apply text-[7px] font-bold uppercase tracking-wider text-stone-600;
+}
+
+.trade-item__column-content {
+    @apply flex flex-wrap gap-x-1 gap-y-0;
+}
+
+.trade-item__money {
+    @apply font-mono text-green-400;
+}
+
+.trade-item__property {
+    @apply inline-flex items-center gap-0.5 text-[8px] text-stone-300;
+}
+
+.trade-item__color {
+    @apply w-2 h-2 rounded-sm flex-shrink-0;
+}
+
+/* progress bar */
+
+.bar-track {
+    @apply h-2 bg-stone-700 overflow-hidden;
+}
+
+.bar-fill {
+    @apply h-full transition-all duration-500;
+}
+
+/* scrollbars */
+
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #374151;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #4b5563;
+}
+
+/* scroll fade containers */
+
+.scroll-fade-y {
+    position: relative;
+}
+
+.scroll-fade-y::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 24px;
+    background: linear-gradient(to top, var(--background), transparent);
+    pointer-events: none;
+}
+
+.scroll-fade-x {
+    position: relative;
+}
+
+.scroll-fade-x::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: 0;
+    width: 32px;
+    background: linear-gradient(to left, var(--background), transparent);
+    pointer-events: none;
+}
+
+/* dice shake animation */
+
+@keyframes shake {
+    0%,
+    100% {
+        transform: translateX(0) translateY(0);
+    }
+    25% {
+        transform: translateX(-4px) translateY(2px);
+    }
+    50% {
+        transform: translateX(4px) translateY(-2px);
+    }
+    75% {
+        transform: translateX(-2px) translateY(4px);
+    }
+}
+
+.animate-shake {
+    animation: shake 0.1s linear infinite;
+}
+
+/* marquee animation */
+
+@keyframes marquee {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+.marquee {
+    display: flex;
+    overflow: hidden;
+}
+
+.marquee-content {
+    display: flex;
+    animation: marquee 64s linear infinite;
+    white-space: nowrap;
+    padding-right: 2rem;
+}
+
+/* avatar / initials */
+
+.avatar-sm {
+    @apply w-6 h-6 flex items-center justify-center text-[10px] font-bold text-black shrink-0;
 }
